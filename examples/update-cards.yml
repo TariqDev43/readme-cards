@@ -1,0 +1,25 @@
+# Copy to .github/workflows/update-cards.yml in your <username>/<username> repo.
+# Refreshes the cards every night and commits them if they changed.
+name: Update readme cards
+on:
+  schedule: [{ cron: "30 18 * * *" }]   # daily, 18:30 UTC
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  cards:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: curl -fsSLO https://raw.githubusercontent.com/TariqDev43/readme-cards/main/readme_cards.py
+      - run: >
+          python3 readme_cards.py --user "${{ github.repository_owner }}" --out assets
+          --line "Hi, I'm ${{ github.repository_owner }}." --line "I build things."
+        env:
+          GITHUB_TOKEN: ${{ secrets.CARDS_TOKEN || secrets.GITHUB_TOKEN }}
+      - run: |
+          rm -f readme_cards.py
+          git config user.name "readme-cards"
+          git config user.email "readme-cards@users.noreply.github.com"
+          git add assets/*.svg
+          git diff --cached --quiet || (git commit -m "Update readme cards" && git push)
