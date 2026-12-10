@@ -24,7 +24,7 @@
 
 - **Nothing to go down.** Hosted stat-card services pause or rate-limit. These are plain files in your own repo.
 - **Private work counts.** With your own token, private contributions are included in the totals (only totals, never repo names).
-- **Plays nicely.** Pure SVG + CSS/SMIL, so GitHub renders it. Respects `prefers-reduced-motion`.
+- **Plays nicely.** Pure SVG + CSS/SMIL, so GitHub renders it. Respects `prefers-reduced-motion`. Every card has its own background, so it reads the same in light and dark mode.
 - **Tiny.** Standard-library Python 3. No `pip install`.
 
 ## Quick start (on your computer)
