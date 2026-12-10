@@ -52,10 +52,10 @@ for n in d['repositories']['nodes']:
 top = sorted(langs.items(), key=lambda t: -t[1][0])[:6]
 tsum = sum(v[0] for _, v in top) or 1
 FONT = "font-family=\"'Segoe UI',Ubuntu,'Helvetica Neue',Arial,sans-serif\""
-CSS = ('<style>.up{opacity:0;animation:up .6s ease-out forwards}@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}'
-       '.rise{opacity:0;animation:rise .7s cubic-bezier(.2,.8,.2,1) forwards}@keyframes rise{from{opacity:0;transform:translateY(46px)}to{opacity:1;transform:none}}'
+CSS = ('<style>.up{animation:up 12s ease-out infinite both}@keyframes up{0%{opacity:0;transform:translateY(12px)}6%,88%{opacity:1;transform:none}96%,100%{opacity:0;transform:translateY(12px)}}'
+       '.rise{animation:rise 12s cubic-bezier(.2,.8,.2,1) infinite both}@keyframes rise{0%{opacity:0;transform:translateY(46px)}6%,84%{opacity:1;transform:none}94%,100%{opacity:0;transform:translateY(46px)}}'
        '.glow{animation:glow 2.4s ease-in-out 2s infinite}@keyframes glow{50%{opacity:.35}}'
-       '@media (prefers-reduced-motion:reduce){.up,.rise,.glow{animation:none;opacity:1}}</style>')
+       '@media (prefers-reduced-motion:reduce){.up,.rise,.glow{animation:none;opacity:1;transform:none}}</style>')
 def card(w, h, body):
     return f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" {FONT}>{CSS}<rect x="1" y="1" width="{w-2}" height="{h-2}" rx="14" fill="{BG}" stroke="#2a2a2a" stroke-width="2"/>{body}</svg>'
 # 1 stats card
@@ -72,7 +72,7 @@ x = 28
 for k, (s, c) in top:
     wpx = max(3, 439 * s / tsum); b += f'<rect x="{x:.1f}" y="62" width="{wpx:.1f}" height="10" fill="{c}"/>'; x += wpx
 b = b.replace('<rect x="28', '<rect rx="0" x="28', 1)
-i0 = b.index('<rect rx="0"'); b = b[:i0] + '<clipPath id="bar"><rect x="28" y="60" width="0" height="14"><animate attributeName="width" from="0" to="439" begin="0.2s" dur="1.2s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".2 .8 .2 1"/></rect></clipPath><g clip-path="url(#bar)">' + b[i0:] + '</g>'
+i0 = b.index('<rect rx="0"'); b = b[:i0] + '<clipPath id="bar"><rect x="28" y="60" width="0" height="14"><animate attributeName="width" values="0;439;439;0;0" keyTimes="0;0.1;0.86;0.95;1" begin="0.2s" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines=".2 .8 .2 1;0 0 1 1;.4 0 .6 1;0 0 1 1"/></rect></clipPath><g clip-path="url(#bar)">' + b[i0:] + '</g>'
 for i, (k, (s, c)) in enumerate(top):
     x, y = 28 + (i % 2) * 230, 104 + (i // 2) * 30
     b += f'<g class="up" style="animation-delay:{0.6+i*0.1:.2f}s"><circle cx="{x+6}" cy="{y-5}" r="6" fill="{c}"/><text x="{x+20}" y="{y}" fill="{FG}" font-size="15" font-weight="600">{k}</text><text x="{x+200}" y="{y}" fill="{MUTE}" font-size="14" text-anchor="end">{100*s/tsum:.1f}%</text></g>'

@@ -9,15 +9,15 @@
 </p>
 <p align="center"><img src="demo/contrib.svg" width="100%" alt="3D contribution city"></p>
 
-*Live demo: the cards above are real, made for [@TariqDev43](https://github.com/TariqDev43). They animate when the page loads.*
+*Live demo: the cards above are real, made for [@TariqDev43](https://github.com/TariqDev43). They loop every 12 s, so visitors see the animation wherever they scroll.*
 
 ## What you get
 
 | Card | What it shows | Animation |
 |---|---|---|
-| `stats.svg` | contributions, active days, per active day, repos, years, best day | numbers slide in one by one |
-| `languages.svg` | your top 6 languages across your own repos | bar grows, names fade in |
-| `contrib.svg` | the last 12 months as a 3D city | buildings rise in a wave, busiest days glow |
+| `stats.svg` | contributions, active days, per active day, repos, years, best day | numbers slide in one by one (loops) |
+| `languages.svg` | your top 6 languages across your own repos | bar grows, names fade in (loops) |
+| `contrib.svg` | the last 12 months as a 3D city | buildings rise in a wave, busiest days glow (loops) |
 | `typing.svg` | your own lines, typed in a terminal | types, waits, deletes, loops |
 
 ## Why
